@@ -1,0 +1,16 @@
+./artifacts/1/script.sh
++ set +e
++ echo 'Hello\nWorld\n\nTest'
++ python nl.py
+     1  Hello
+     2  World
+     3
+     4  Test
++ echo 'Hello\nWorld\n\nTest'
++ python nl.py testfile.txt
+     1  Hello
+     2  World
+     3
+     4  Test
++ python nl.py nonexisting.file
+nl.py: nonexisting.file: [Errno 2] No such file or directory: 'nonexisting.file'

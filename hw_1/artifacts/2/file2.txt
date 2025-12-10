@@ -1,0 +1,38 @@
+     1	#!/usr/bin/env python3
+     2	import sys
+     3	
+     4	def tailFile(filename, linesNum):
+     5	    try:
+     6	        with open(filename, 'r') as f:
+     7	            lines = f.readlines()
+     8	            return lines[-linesNum:] if len(lines) >= linesNum else lines
+     9	    except Exception as e:
+    10	        print(f"tail: error reading '{filename}': {e}", file=sys.stderr)
+    11	        return None
+    12	
+    13	def tail_stdin(linesNum):
+    14	    lines = sys.stdin.readlines()
+    15	    return lines[-linesNum:] if len(lines) >= linesNum else lines
+    16	
+    17	def main():
+    18	    filenames = sys.argv[1:]
+    19	    
+    20	    if not filenames:
+    21	        lines = tail_stdin(17)
+    22	        for line in lines:
+    23	            print(line, end='')
+    24	    else:
+    25	        showFileNames = len(filenames) > 1
+    26	        for i, filename in enumerate(filenames):
+    27	            if showFileNames:
+    28	                if i > 0:
+    29	                    print()
+    30	                print(f"==> {filename} <==")
+    31	            lines = tailFile(filename, 10)
+    32	            if lines is not None:
+    33	                for line in lines:
+    34	                    print(line, end='')
+    35	
+    36	
+    37	if __name__ == '__main__':
+    38	    main()

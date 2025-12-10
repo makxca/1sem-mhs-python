@@ -1,0 +1,26 @@
+     1	#!/usr/bin/env python3
+     2	import sys
+     3	
+     4	
+     5	def number_lines(input):
+     6	    lineNum = 1
+     7	    for line in input:
+     8	        print(f"{lineNum:6}\t{line}", end='')
+     9	        lineNum += 1
+    10	
+    11	
+    12	def main():
+    13	    if len(sys.argv) > 1:
+    14	        filename = sys.argv[1]
+    15	        try:
+    16	            with open(filename, 'r') as file:
+    17	                number_lines(file)
+    18	        except Exception as e:
+    19	            print(f"nl.py: {filename}: {e}", file=sys.stderr)
+    20	            sys.exit(1)
+    21	    else:
+    22	        number_lines(sys.stdin)
+    23	
+    24	
+    25	if __name__ == "__main__":
+    26	    main()

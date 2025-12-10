@@ -1,0 +1,48 @@
++ set +e
++ python ./tail.py nonexistentfile
+tail: error reading 'nonexistentfile': [Errno 2] No such file or directory: 'nonexistentfile'
++ python ./nl.py nl.py
++ python ./tail.py
+    10	
+    11	
+    12	def main():
+    13	    if len(sys.argv) > 1:
+    14	        filename = sys.argv[1]
+    15	        try:
+    16	            with open(filename, 'r') as file:
+    17	                number_lines(file)
+    18	        except Exception as e:
+    19	            print(f"nl.py: {filename}: {e}", file=sys.stderr)
+    20	            sys.exit(1)
+    21	    else:
+    22	        number_lines(sys.stdin)
+    23	
+    24	
+    25	if __name__ == "__main__":
+    26	    main()
++ python ./nl.py nl.py
++ python ./nl.py tail.py
++ python ./tail.py file1.txt file2.txt
+==> file1.txt <==
+    17	                number_lines(file)
+    18	        except Exception as e:
+    19	            print(f"nl.py: {filename}: {e}", file=sys.stderr)
+    20	            sys.exit(1)
+    21	    else:
+    22	        number_lines(sys.stdin)
+    23	
+    24	
+    25	if __name__ == "__main__":
+    26	    main()
+
+==> file2.txt <==
+    29	                    print()
+    30	                print(f"==> {filename} <==")
+    31	            lines = tailFile(filename, 10)
+    32	            if lines is not None:
+    33	                for line in lines:
+    34	                    print(line, end='')
+    35	
+    36	
+    37	if __name__ == '__main__':
+    38	    main()
